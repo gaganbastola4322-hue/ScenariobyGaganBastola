@@ -1,0 +1,46 @@
+class ShoppingCart {
+    String itemName;
+    double itemPrice;
+    int quantity;
+
+    public ShoppingCart(String itemName, double itemPrice, int quantity) {
+        this.itemName = itemName;
+        this.itemPrice = itemPrice;
+        this.quantity = quantity;
+    }
+
+    public double calculateTotal() {
+        return itemPrice * quantity;
+    }
+
+    public double calculateDiscountedTotal(double discountPercent) {
+        double total = calculateTotal();
+        double discountAmount = total * (discountPercent / 100);
+        return total - discountAmount;
+    }
+
+    public void displayCart() {
+        System.out.println("---- Cart Details ----");
+        System.out.println("Item Name: " + itemName);
+        System.out.println("Item Price: $" + itemPrice);
+        System.out.println("Quantity: " + quantity);
+        System.out.println("Subtotal: $" + calculateTotal());
+    }
+}
+
+public class ShoppingApp {
+    public static void main(String[] args) {
+
+        ShoppingCart myCart = new ShoppingCart("phone", 1200.00, 2);
+
+        myCart.displayCart();
+
+        double total = myCart.calculateTotal();
+        System.out.println("Total before discount: $" + total);
+
+        double discount = 10.0;
+        double finalPrice = myCart.calculateDiscountedTotal(discount);
+
+        System.out.println("Total after " + discount + "% discount: $" + finalPrice);
+    }
+}
